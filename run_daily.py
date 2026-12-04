@@ -12,6 +12,7 @@
                                      → 判定为「司机后补上传」，跳过并保留表内已有那条
   ⑤ sort_fuel_sheets.py 收尾：4 张油耗页面「大排序」；当天第一次会先「速度图片清零」
   ⑥ cleanup_backups.py  清理过期备份：各类 backup_* 只保留最近 3 天
+  ⑦ check_summary.py    汇总数据体检：负里程/负油耗/零里程（只报警，不改数据）
 
 用法：python run_daily.py                 # ⓪ 自动取数（推荐）
       python run_daily.py <导出文件路径>   # 跳过 ⓪，用指定/手里已有的导出文件
@@ -101,6 +102,10 @@ def main():
     # ⑥ 备份清理：各类 backup_* 只保留最近 3 天（backup_daily 的 latest 不动）
     print('=' * 24, '⑥ 清理过期备份', '=' * 24)
     run('cleanup_backups.py', ['--apply'])
+
+    # ⑦ 数据体检：汇总表负里程/负油耗自检（只报警，不改数据）
+    print('=' * 24, '⑦ 汇总数据体检', '=' * 24)
+    run('check_summary.py')
 
     print('\n完成：全流程结束')
     return rc1
